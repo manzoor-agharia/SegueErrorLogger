@@ -1,0 +1,23 @@
+frontend/src/app/shared/shell/shell.html
+  s_d2eecfdb47a685::t_1501b7d606464a 52,63-90
+frontend/src/app/shared/shell/shell.scss
+  s_d2eecfdb47a685::t_1501b7d606464a 167-171,179-180
+frontend/src/app/shared/shell/shell.ts
+  s_d2eecfdb47a685::t_1501b7d606464a 2,12,14,21-23,31,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "269808ffc52c97b13fd333cb9635777babc94481",
+  "prompts": {},
+  "sessions": {
+    "s_d2eecfdb47a685": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f38e5dca-92c1-42e5-bec1-5e58f481f936",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Manzoor Ahmed Agharia <manzoor.ahmed.agharia@growthzone.com>"
+    }
+  }
+}
