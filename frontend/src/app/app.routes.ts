@@ -17,6 +17,11 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'error-logs', pathMatch: 'full' },
       { path: 'error-logs', component: ErrorLogList },
+      {
+        path: 'notifications',
+        loadComponent: () => import('./features/notifications/notifications').then((m) => m.Notifications),
+      },
+      { path: 'sandbox', loadComponent: () => import('./features/sandbox/sandbox').then((m) => m.Sandbox) },
       { path: 'users', component: UserManagement, canActivate: [superAdminGuard] },
     ],
   },

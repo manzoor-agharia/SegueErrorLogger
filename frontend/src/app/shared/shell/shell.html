@@ -1,11 +1,16 @@
 <header class="toolbar">
+  <button
+    class="btn-icon menu-toggle"
+    type="button"
+    (click)="toggleSidebar()"
+    [attr.aria-expanded]="mobile() ? drawerOpen() : !collapsed()"
+    aria-controls="app-sidebar"
+    [attr.aria-label]="mobile() ? 'Open menu' : collapsed() ? 'Expand menu' : 'Collapse menu'"
+    [title]="mobile() ? 'Menu' : collapsed() ? 'Expand menu' : 'Collapse menu'"
+  >
+    <i class="material-icons">{{ mobile() || collapsed() ? 'menu' : 'menu_open' }}</i>
+  </button>
   <span class="brand">ErrorLogger</span>
-  <nav class="nav-links">
-    <a routerLink="/error-logs" routerLinkActive="active">Feature/Bugs Tracking</a>
-    @if (auth.isSuperAdmin()) {
-      <a routerLink="/users" routerLinkActive="active">Users</a>
-    }
-  </nav>
   <span class="spacer"></span>
   @if (auth.currentUser(); as user) {
     <span class="user-info">{{ user.name }} · {{ user.role }}</span>
@@ -31,6 +36,42 @@
   </button>
 </header>
 
-<main class="content">
+@if (mobile() && drawerOpen()) {
+  <div class="backdrop" (click)="drawerOpen.set(false)"></div>
+}
+<aside
+  id="app-sidebar"
+  class="sidebar"
+  [class.collapsed]="collapsed()"
+  [class.drawer]="mobile()"
+  [class.drawer-open]="drawerOpen()"
+  aria-label="Main menu"
+>
+  <nav>
+    @for (item of navItems(); track item.path) {
+      <a
+        class="nav-item"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [attr.title]="collapsed() ? item.label : null"
+        [attr.aria-label]="item.label"
+        (click)="drawerOpen.set(false)"
+      >
+        <span class="nav-icon">
+          <i class="material-icons">{{ item.icon }}</i>
+          @if (item.badge && collapsed() && notifications.unread() > 0) {
+            <span class="nav-dot"></span>
+          }
+        </span>
+        <span class="nav-label">{{ item.label }}</span>
+        @if (item.badge && notifications.unread() > 0) {
+          <span class="nav-count">{{ notifications.unread() > 99 ? '99+' : notifications.unread() }}</span>
+        }
+      </a>
+    }
+  </nav>
+</aside>
+
+<main class="content" [class.with-sidebar]="!mobile()" [class.sidebar-collapsed]="collapsed()">
   <router-outlet />
 </main>

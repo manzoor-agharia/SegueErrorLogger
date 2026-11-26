@@ -15,31 +15,11 @@
 .brand {
   font-weight: 800;
   font-size: 18px;
+  white-space: nowrap;
 }
 
-.nav-links {
-  display: flex;
-  gap: 16px;
-
-  a {
-    color: inherit;
-    text-decoration: none;
-    opacity: 0.85;
-    padding: 4px 2px;
-    border-bottom: 2px solid transparent;
-    font-weight: 600;
-    font-size: 14px;
-
-    &:hover {
-      text-decoration: none;
-      opacity: 1;
-    }
-
-    &.active {
-      opacity: 1;
-      border-bottom-color: currentColor;
-    }
-  }
+.menu-toggle {
+  margin-left: -8px;
 }
 
 .spacer {
@@ -61,10 +41,175 @@
   }
 }
 
+// ── Left menu (mirrors the TS app's sidebar) ────────────────────────────────
+.sidebar {
+  position: fixed;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  width: 240px;
+  z-index: calc(var(--z-topbar) - 1);
+  padding: 8px;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: width 0.18s ease;
+
+  &.collapsed {
+    width: 64px;
+  }
+
+  // Phones/tablets: an off-canvas drawer that slides over the page.
+  &.drawer {
+    top: 0;
+    width: 260px;
+    padding-top: 72px;
+    z-index: calc(var(--z-topbar) + 2);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  &.drawer.drawer-open {
+    transform: none;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-topbar) + 1);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 40px;
+  margin: 2px 0;
+  padding: 0 12px;
+  border-radius: var(--radius-base);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-primary) 9%, transparent);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  &.active {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+
+    .nav-icon .material-icons {
+      color: var(--color-on-primary);
+    }
+
+    .nav-count {
+      background: var(--color-on-primary);
+      color: var(--color-primary);
+    }
+  }
+}
+
+.nav-icon {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 22px;
+
+  .material-icons {
+    font-size: 22px;
+    color: var(--color-muted);
+  }
+}
+
+.nav-label {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-error);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+// Collapsed rail shows a dot on the icon instead of the count.
+.nav-dot {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-error);
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+
+.sidebar.collapsed {
+  .nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .nav-label,
+  .nav-count {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar.drawer,
+  .content.with-sidebar {
+    transition: none;
+  }
+}
+
 .content {
-  max-width: 1600px;
-  margin: 0 auto;
   padding: 24px;
+
+  &.with-sidebar {
+    margin-left: 240px;
+    transition: margin-left 0.18s ease;
+  }
+
+  &.with-sidebar.sidebar-collapsed {
+    margin-left: 64px;
+  }
+}
+
+@media (max-width: 900px) {
+  .toolbar {
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .user-info {
+    display: none;
+  }
 }
 
 // ── Dev-only UI picker in the toolbar ───────────────────────────────────────
