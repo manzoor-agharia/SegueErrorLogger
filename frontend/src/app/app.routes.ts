@@ -24,7 +24,6 @@ export const routes: Routes = [
       {
         path: 'sandbox',
         loadComponent: () => import('./features/sandbox/sandbox').then((m) => m.Sandbox),
-        canDeactivate: [(page: { confirmLeave(): boolean }) => page.confirmLeave()],
       },
       { path: 'users', component: UserManagement, canActivate: [superAdminGuard] },
     ],

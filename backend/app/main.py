@@ -27,7 +27,7 @@ api.include_router(notifications.router)
 api.include_router(sandbox.router)
 app.mount("/api", api)
 
-STATIC_DIR = Path(__file__).parent / "static"
+STATIC_DIR = (Path(__file__).parent / "static").resolve()
 if STATIC_DIR.exists() and any(STATIC_DIR.iterdir()):
     assets_dir = STATIC_DIR / "assets"
     if assets_dir.exists():
@@ -35,7 +35,9 @@ if STATIC_DIR.exists() and any(STATIC_DIR.iterdir()):
 
     @app.get("/{full_path:path}")
     async def spa_fallback(full_path: str) -> FileResponse:
-        candidate = STATIC_DIR / full_path
-        if candidate.is_file():
+        # Resolve and confine to STATIC_DIR, so "../" (raw or %2e%2e-encoded) can't read files
+        # elsewhere on disk such as .env or app/sandbox_pages.
+        candidate = (STATIC_DIR / full_path).resolve()
+        if candidate.is_relative_to(STATIC_DIR) and candidate.is_file():
             return FileResponse(candidate)
         return FileResponse(STATIC_DIR / "index.html")

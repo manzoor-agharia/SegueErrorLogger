@@ -1,26 +1,25 @@
-import { Component, ElementRef, HostListener, viewChild } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit, signal } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
-/** What the hosted page exposes so we can warn before leaving with unsaved edits. */
-interface SandboxWindow extends Window {
-  hasUnsavedChanges?: () => boolean;
-}
+import { environment } from '../../../environments/environment';
 
 /**
- * Sandbox: shows the EHR App Details page (public/sandbox/ehr-app-details.html) in the content area.
- * It runs on the same origin, so it reuses the signed-in user's token to call /api/sandbox; the
- * EHR data itself (it includes secrets) lives only in the database, never in a static file.
+ * Sandbox: shows the static EHR App Details page in the content area.
+ *
+ * The page embeds credentials, so it is not a public file: the backend only returns it to a
+ * signed-in user (GET /api/sandbox/ehr-app-details, sent with the login token by the auth
+ * interceptor). We render the returned HTML in an iframe via srcdoc.
  */
 @Component({
   selector: 'app-sandbox',
   standalone: true,
   template: `
-    <iframe
-      #frame
-      class="sandbox-frame"
-      src="sandbox/ehr-app-details.html"
-      title="Sandbox — EHR App Details"
-      allow="clipboard-write"
-    ></iframe>
+    @if (html(); as page) {
+      <iframe class="sandbox-frame" [srcdoc]="page" title="Sandbox — EHR App Details" allow="clipboard-write"></iframe>
+    } @else {
+      <div class="sandbox-frame sandbox-state">{{ error() ?? 'Loading…' }}</div>
+    }
   `,
   styles: [
     `
@@ -38,32 +37,35 @@ interface SandboxWindow extends Window {
         border-radius: var(--radius-card);
         background: var(--color-surface);
       }
+      .sandbox-state {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-muted);
+      }
     `,
   ],
 })
-export class Sandbox {
-  private readonly frame = viewChild.required<ElementRef<HTMLIFrameElement>>('frame');
+export class Sandbox implements OnInit {
+  readonly html = signal<SafeHtml | null>(null);
+  readonly error = signal<string | null>(null);
 
-  hasUnsavedChanges(): boolean {
-    try {
-      const win = this.frame().nativeElement.contentWindow as SandboxWindow | null;
-      return win?.hasUnsavedChanges?.() ?? false;
-    } catch {
-      return false;
-    }
-  }
+  constructor(
+    private readonly http: HttpClient,
+    private readonly sanitizer: DomSanitizer,
+  ) {}
 
-  /** Used by the route's canDeactivate guard when switching menu items. */
-  confirmLeave(): boolean {
-    return !this.hasUnsavedChanges() || confirm('You have unsaved changes in Sandbox. Leave without saving?');
-  }
-
-  /** Closing the tab or reloading: the iframe's own beforeunload doesn't reach the browser prompt. */
-  @HostListener('window:beforeunload', ['$event'])
-  onBeforeUnload(event: BeforeUnloadEvent): void {
-    if (this.hasUnsavedChanges()) {
-      event.preventDefault();
-      event.returnValue = '';
-    }
+  ngOnInit(): void {
+    this.http.get(`${environment.apiUrl}/sandbox/ehr-app-details`, { responseType: 'text' }).subscribe({
+      // Our own backend's page (not user input), so it is trusted as-is.
+      next: (page) => this.html.set(this.sanitizer.bypassSecurityTrustHtml(page)),
+      // A 401 is handled by the auth interceptor (back to the login screen).
+      error: (err: HttpErrorResponse) =>
+        this.error.set(
+          err.status === 404
+            ? "The EHR App Details page hasn't been added to the server yet."
+            : "Couldn't load Sandbox. Reload the page to try again.",
+        ),
+    });
   }
 }

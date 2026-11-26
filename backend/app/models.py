@@ -3,7 +3,7 @@ import uuid
 from datetime import date, datetime, timezone
 
 from sqlalchemy import Boolean, Date, DateTime, Enum, ForeignKey, Integer, String, Text
-from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -276,20 +276,3 @@ class Notification(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
     error_log: Mapped["ErrorLog"] = relationship()
-
-
-class SandboxDocument(Base):
-    """A JSON document shown on the Sandbox page (e.g. EHR app details), keyed by name.
-
-    Kept in the database rather than as a static file because it holds EHR client secrets:
-    it is only ever served through the authenticated /api/sandbox endpoints.
-    """
-
-    __tablename__ = "sandbox_documents"
-
-    key: Mapped[str] = mapped_column(String(100), primary_key=True)
-    content: Mapped[list | dict] = mapped_column(JSONB, nullable=False)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
-    updated_by_id: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
-    )
