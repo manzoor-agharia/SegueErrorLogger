@@ -164,6 +164,11 @@
   box-shadow: 0 0 0 2px var(--color-surface);
 }
 
+.nav-external {
+  font-size: 16px;
+  color: var(--color-muted-2);
+}
+
 .sidebar.collapsed {
   .nav-item {
     justify-content: center;
@@ -171,7 +176,8 @@
   }
 
   .nav-label,
-  .nav-count {
+  .nav-count,
+  .nav-external {
     display: none;
   }
 }

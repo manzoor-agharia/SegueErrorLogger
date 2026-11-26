@@ -1,4 +1,5 @@
 import { Component, HostListener, OnDestroy, OnInit, computed, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { environment } from '../../../environments/environment';
@@ -8,12 +9,17 @@ import { CURRENT_UI, switchUi, UI_FLAVORS, UI_LABELS, UiFlavor } from '../../cor
 import { NotificationBell } from '../notification-bell/notification-bell';
 
 interface NavItem {
+  /** In-app route, or an external URL (opened in a new tab) when `external` is set. */
   path: string;
+  external?: boolean;
   label: string;
   icon: string;
   /** Shows the unread-notification count next to the item. */
   badge?: boolean;
 }
+
+/** EHR App Details lives on claude.ai, which controls who can see it (it holds EHR secrets). */
+const SANDBOX_URL = 'https://claude.ai/artifact/6QyZ4uc1bPNFmwQcdpm6Xs';
 
 const SIDEBAR_PREF_KEY = 'el_sidebar_collapsed';
 const MOBILE_MAX_WIDTH = 900;
@@ -22,7 +28,7 @@ const POLL_INTERVAL_MS = 30_000;
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, NotificationBell],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, NgTemplateOutlet, NotificationBell],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
@@ -44,7 +50,7 @@ export class Shell implements OnInit, OnDestroy {
     const items: NavItem[] = [
       { path: '/error-logs', label: 'Feature/Bugs Tracking', icon: 'bug_report' },
       { path: '/notifications', label: 'Notifications', icon: 'notifications', badge: true },
-      { path: '/sandbox', label: 'Sandbox', icon: 'science' },
+      { path: SANDBOX_URL, label: 'Sandbox', icon: 'science', external: true },
     ];
     if (this.auth.isSuperAdmin()) {
       items.push({ path: '/users', label: 'Users', icon: 'person' });
