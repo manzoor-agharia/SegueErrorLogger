@@ -6,17 +6,17 @@
   Never move this into frontend/public, which anyone can download without logging in.
   To update: replace the JSON in the "ehr-data" script tag, or re-export from claude.ai.
 -->
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EHR App Details</title>
 <style>
-  :root { --bg:#f5f7fa; --card:#fff; --ink:#1b2330; --muted:#5d6878; --line:#dfe4ec; --acc:#1f5fa8; --accbg:#e7f0fb; --chip:#eef1f5; --bad:#b42318; --badbg:#fde8e6; --warnbg:#fff4e0; }
+  :root { --bg:#f5f7fa; --card:#fff; --ink:#1b2330; --muted:#5d6878; --line:#dfe4ec; --acc:#00a89d; --accbg:#e6f9f7; --chip:#eef1f5; --bad:#b42318; --badbg:#fde8e6; --warnbg:#fff4e0; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11151b; --card:#1a2028; --ink:#e5eaf1; --muted:#98a3b3; --line:#2b333e; --acc:#8ab8ec; --accbg:#1d2d42; --chip:#232a34; --bad:#ff8a80; --badbg:#3a1d1b; --warnbg:#3a2e16; } }
   :root[data-theme="dark"] { --bg:#11151b; --card:#1a2028; --ink:#e5eaf1; --muted:#98a3b3; --line:#2b333e; --acc:#8ab8ec; --accbg:#1d2d42; --chip:#232a34; --bad:#ff8a80; --badbg:#3a1d1b; --warnbg:#3a2e16; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system,Segoe UI,Arial,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 Inter,'Segoe UI',system-ui,Arial,sans-serif; }
   header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); }
   .bar { max-width:1100px; margin:0 auto; padding:14px 16px 10px; }
   .top { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
@@ -30,12 +30,12 @@
   input[type=checkbox] { width:auto; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
   .chips button { border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:999px; padding:5px 12px; font-size:13px; cursor:pointer; }
-  .chips button.on { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .chips button.on { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:600; }
   main { max-width:1100px; margin:0 auto; padding:16px 16px 48px; }
-  h2 { font-size:17px; margin:22px 0 10px; color:var(--acc); }
+  h2 { font-size:17px; margin:22px 0 10px; color:#007a72; }
   .shead { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin:22px 0 10px; }
   .shead h2 { margin:0; }
-  .portal { font-size:13px; color:var(--acc); border:1px solid var(--acc); border-radius:6px; padding:2px 9px; text-decoration:none; white-space:nowrap; }
+  .portal { font-size:13px; color:#007a72; border:1px solid var(--acc); border-radius:6px; padding:2px 9px; text-decoration:none; white-space:nowrap; }
   .portal:hover { background:var(--accbg); }
   .sec .lnk { font-size:13px; font-weight:400; color:var(--ink); max-width:420px; }
   .sec { display:flex; gap:8px; align-items:center; margin:22px 0 10px; flex-wrap:wrap; }
