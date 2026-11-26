@@ -1,0 +1,29 @@
+frontend/src/app/features/sandbox/sandbox.ts
+  s_d2eecfdb47a685::t_3d719e06d4aae9 1,63-68
+  s_d2eecfdb47a685::t_92a659a07ee9fe 2-3,5,8-12,18-22,40-45,49-51,53-56,58-62,69
+backend/alembic/versions/f9a2d4c6e8b1_drop_sandbox_documents.py
+  s_d2eecfdb47a685::t_c365f28b7c19a9 1-34
+backend/app/models.py
+  s_d2eecfdb47a685::t_c365f28b7c19a9 6
+backend/app/main.py
+  s_d2eecfdb47a685::t_34025e048a967c 30,38-41
+backend/app/routers/sandbox.py
+  s_d2eecfdb47a685::t_cd3a5a0eae5560 1,3-5,7,10,12-13,15,17,20-21,26-27
+  s_d2eecfdb47a685::t_3d719e06d4aae9 9,22-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cb12e4e4791feff2db02148582c715e7d88578a8",
+  "prompts": {},
+  "sessions": {
+    "s_d2eecfdb47a685": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f38e5dca-92c1-42e5-bec1-5e58f481f936",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Manzoor Ahmed Agharia <manzoor.ahmed.agharia@growthzone.com>"
+    }
+  }
+}
