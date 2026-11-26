@@ -1,0 +1,36 @@
+frontend/src/app/shared/notification-bell/notification-bell.ts
+  s_d2eecfdb47a685::t_ccd7c27b06b4e4 2,20
+  s_d2eecfdb47a685::t_609829879812ca 15,19,39,51
+frontend/src/app/features/notifications/notifications.ts
+  s_d2eecfdb47a685::t_d2d9f2b763f09e 1-183
+frontend/public/sandbox/ehr-app-details.html
+  s_d2eecfdb47a685::t_4ddd765c26a839 1-38
+frontend/src/app/app.routes.ts
+  s_d2eecfdb47a685::t_9477ee70502645 20-24
+frontend/src/app/features/sandbox/sandbox.ts
+  s_d2eecfdb47a685::t_a9b361ec4a1f16 1-32
+frontend/src/app/shared/shell/shell.scss
+  s_d2eecfdb47a685::t_04bb4df6570ea0 18,21-22,44-186,189-212
+frontend/src/app/shared/shell/shell.ts
+  s_d2eecfdb47a685::t_c9a5be2c2fd012 1,6,10-21,29,36-98
+frontend/src/app/shared/shell/shell.html
+  s_d2eecfdb47a685::t_8ff45f6927d09f 2-12,39-75
+frontend/src/app/core/services/notifications.service.ts
+  s_d2eecfdb47a685::t_609829879812ca 2-3,12-14,17-20,30-32,36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fc895a6d87849aabff7ce025b395b3f66de9a4e0",
+  "prompts": {},
+  "sessions": {
+    "s_d2eecfdb47a685": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f38e5dca-92c1-42e5-bec1-5e58f481f936",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Manzoor Ahmed Agharia <manzoor.ahmed.agharia@growthzone.com>"
+    }
+  }
+}
