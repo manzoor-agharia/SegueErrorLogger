@@ -49,7 +49,14 @@
 >
   <nav>
     @for (item of navItems(); track item.path) {
-      <ng-template #itemContent>
+      <a
+        class="nav-item"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [attr.title]="collapsed() ? item.label : null"
+        [attr.aria-label]="item.label"
+        (click)="drawerOpen.set(false)"
+      >
         <span class="nav-icon">
           <i class="material-icons">{{ item.icon }}</i>
           @if (item.badge && collapsed() && notifications.unread() > 0) {
@@ -60,34 +67,7 @@
         @if (item.badge && notifications.unread() > 0) {
           <span class="nav-count">{{ notifications.unread() > 99 ? '99+' : notifications.unread() }}</span>
         }
-        @if (item.external) {
-          <i class="material-icons nav-external" aria-hidden="true">open_in_new</i>
-        }
-      </ng-template>
-      @if (item.external) {
-        <a
-          class="nav-item"
-          [href]="item.path"
-          target="_blank"
-          rel="noopener noreferrer"
-          [attr.title]="collapsed() ? item.label + ' (opens in a new tab)' : 'Opens in a new tab'"
-          [attr.aria-label]="item.label + ' (opens in a new tab)'"
-          (click)="drawerOpen.set(false)"
-        >
-          <ng-container *ngTemplateOutlet="itemContent" />
-        </a>
-      } @else {
-        <a
-          class="nav-item"
-          [routerLink]="item.path"
-          routerLinkActive="active"
-          [attr.title]="collapsed() ? item.label : null"
-          [attr.aria-label]="item.label"
-          (click)="drawerOpen.set(false)"
-        >
-          <ng-container *ngTemplateOutlet="itemContent" />
-        </a>
-      }
+      </a>
     }
   </nav>
 </aside>
