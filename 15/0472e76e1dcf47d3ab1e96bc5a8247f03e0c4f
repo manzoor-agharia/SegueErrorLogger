@@ -1,0 +1,19 @@
+backend/app/sandbox_pages/ehr-app-details.html
+  s_d2eecfdb47a685::t_eff47c7bb8de23 9,15,19,33,35,38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "150472e76e1dcf47d3ab1e96bc5a8247f03e0c4f",
+  "prompts": {},
+  "sessions": {
+    "s_d2eecfdb47a685": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f38e5dca-92c1-42e5-bec1-5e58f481f936",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Manzoor Ahmed Agharia <manzoor.ahmed.agharia@growthzone.com>"
+    }
+  }
+}
